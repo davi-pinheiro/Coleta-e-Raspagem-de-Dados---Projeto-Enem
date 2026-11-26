@@ -1,2 +1,6 @@
 pandas
 pyarrow
+requests
+matplotlib
+seaborn
+jupyter
