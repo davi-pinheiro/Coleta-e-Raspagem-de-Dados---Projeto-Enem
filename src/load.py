@@ -1,4 +1,4 @@
-"""Load: salva os dados transformados."""
+"""Load: salva em parquet."""
 
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from src.config import PASTA_SAIDA
 
 
 def load(df: pd.DataFrame, nome: str) -> Path:
-    """Salva o DataFrame em dados_tratados/<nome>.parquet."""
+    """Salva em dados_tratados/<nome>.parquet."""
     PASTA_SAIDA.mkdir(exist_ok=True)
     destino = PASTA_SAIDA / f"{nome}.parquet"
     df.to_parquet(destino, index=False)

@@ -15,5 +15,7 @@ TIMEOUT = 30
 
 
 def pasta_ano(ano: int) -> Path:
-    """Pasta onde o INEP descompacta os microdados de um ano."""
-    return PASTA_DADOS / f"microdados_enem_{ano}" / f"microdados_enem_{ano}"
+    """Pasta dos microdados do ano (com ou sem a subpasta repetida)."""
+    pasta = PASTA_DADOS / f"microdados_enem_{ano}"
+    aninhada = pasta / f"microdados_enem_{ano}"
+    return aninhada if aninhada.exists() else pasta
